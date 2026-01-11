@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Liam&#39;s lab</title>
+  
+  <subtitle>把复杂的事情做到简单</subtitle>
+  <link href="https://blog.liamlab.me/atom.xml" rel="self"/>
+  
+  <link href="https://blog.liamlab.me/"/>
+  <updated>2026-01-11T04:57:23.998Z</updated>
+  <id>https://blog.liamlab.me/</id>
+  
+  <author>
+    <name>Liam</name>
+    
+  </author>
+  
+  <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>my first blog</title>
+    <link href="https://blog.liamlab.me/2026/01/11/my-first-blog/"/>
+    <id>https://blog.liamlab.me/2026/01/11/my-first-blog/</id>
+    <published>2026-01-11T04:57:23.000Z</published>
+    <updated>2026-01-11T04:57:23.998Z</updated>
+    
+    
+    
+    
+    
+  </entry>
+  
+  <entry>
+    <title>Hello World</title>
+    <link href="https://blog.liamlab.me/2026/01/11/hello-world/"/>
+    <id>https://blog.liamlab.me/2026/01/11/hello-world/</id>
+    <published>2026-01-11T01:19:17.196Z</published>
+    <updated>2026-01-11T01:19:17.196Z</updated>
+    
+    
+      
+      
+    <summary type="html">&lt;p&gt;Welcome to &lt;a href=&quot;https://hexo.io/&quot;&gt;Hexo&lt;/a&gt;! This is your very first post. Check &lt;a href=&quot;https://hexo.io/docs/&quot;&gt;documentation&lt;/a&gt; for</summary>
+      
+    
+    
+    
+    
+  </entry>
+  
+</feed>
