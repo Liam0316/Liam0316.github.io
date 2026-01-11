@@ -7,7 +7,9 @@
 <h2 id="Quick-Start"><a href="#Quick-Start" class="headerlink" title="Quick Start"></a>Quick Start</h2><h3 id="Create-a-new-post"><a href="#Create-a-new-post" class="headerlink" title="Create a new post"></a>Create a new post</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ hexo new <span class="string">&quot;My New Post&quot;</span></span><br></pre></td></tr></table></figure>
 
 <p>More info: <a href="https://hexo.io/docs/writing.html">Writing</a></p>
-<h3 id="Run-server"><a href="#Run-server" class="headerlink" title="Run server"></a>Run server</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ hexo server</span><br></pre></td></tr></table></figure>
+<h3 id="Run-server"><a href="#Run-server" class="headerlink" title="Run server"></a>Run server</h3><span id="more"></span>
+
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ hexo server</span><br></pre></td></tr></table></figure>
 
 <p>More info: <a href="https://hexo.io/docs/server.html">Server</a></p>
 <h3 id="Generate-static-files"><a href="#Generate-static-files" class="headerlink" title="Generate static files"></a>Generate static files</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ hexo generate</span><br></pre></td></tr></table></figure>
@@ -19,8 +21,27 @@
 ]]></content>
   </entry>
   <entry>
-    <title>my first blog</title>
-    <url>/2026/01/11/my-first-blog/</url>
-    <content><![CDATA[]]></content>
+    <title>hexo 基本操作</title>
+    <url>/2026/01/11/hexo%20%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C/</url>
+    <content><![CDATA[<h2 id="创建文章"><a href="#创建文章" class="headerlink" title="创建文章"></a>创建文章</h2><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">hexo new <span class="string">&quot;文章标题&quot;</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="删除文章"><a href="#删除文章" class="headerlink" title="删除文章"></a>删除文章</h2><span id="more"></span>
+
+<p>直接删除 md 文件就行</p>
+<h2 id="预览文章"><a href="#预览文章" class="headerlink" title="预览文章"></a>预览文章</h2><p>每次修改后，可以通过预览查看，没问题之后再部署到远程</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">hexo server <span class="comment"># hexo s</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="上传文章"><a href="#上传文章" class="headerlink" title="上传文章"></a>上传文章</h2><p>文章上传到 github</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">hexo deploy <span class="comment"># hexo d</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="文章添加图片"><a href="#文章添加图片" class="headerlink" title="文章添加图片"></a>文章添加图片</h2><h3 id="方案一：图片插件-相对目录"><a href="#方案一：图片插件-相对目录" class="headerlink" title="方案一：图片插件 + 相对目录"></a>方案一：图片插件 + 相对目录</h3><p>hexo 添加图片插件：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm install hexo-asset-image --save</span><br></pre></td></tr></table></figure>
+
+<p>修改 hexo _config.yml 配置：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">post_asset_folder: <span class="literal">true</span></span><br></pre></td></tr></table></figure>
+
+<p>这样每次执行 <code>hexo new &quot;xxx&quot;</code> 时会生成一个和文章同名的文件夹，把图片放在这个文件夹中，md 文件能直接引用: <code>![](image.jpg)</code></p>
+<h3 id="方案二：全局文件夹"><a href="#方案二：全局文件夹" class="headerlink" title="方案二：全局文件夹"></a>方案二：全局文件夹</h3><p>在 hexo 根目录 source 路径下，新建一个 images 文件夹，md 文件可以以 <code>![](/images/xxx.png)</code> 的形式引用图片</p>
+]]></content>
   </entry>
 </search>
