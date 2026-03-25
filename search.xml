@@ -42,6 +42,55 @@
 
 <p>这样每次执行 <code>hexo new &quot;xxx&quot;</code> 时会生成一个和文章同名的文件夹，把图片放在这个文件夹中，md 文件能直接引用: <code>![](image.jpg)</code></p>
 <h3 id="方案二：全局文件夹"><a href="#方案二：全局文件夹" class="headerlink" title="方案二：全局文件夹"></a>方案二：全局文件夹</h3><p>在 hexo 根目录 source 路径下，新建一个 images 文件夹，md 文件可以以 <code>![](/images/xxx.png)</code> 的形式引用图片</p>
+<h2 id="编辑操作"><a href="#编辑操作" class="headerlink" title="编辑操作"></a>编辑操作</h2><p>只显示概要: 在想隐藏的部分加上 <code>&lt;!-- more --&gt;</code>, 后面的内容会被隐藏</p>
+]]></content>
+  </entry>
+  <entry>
+    <title>pytorch 安装</title>
+    <url>/2026/03/25/start-pytorch/</url>
+    <content><![CDATA[<p>本文记录从检查 GPU（<code>nvidia-smi</code>）到在 Windows 上安装 PyTorch 并确认安装成功的完整步骤，包含 CPU &#x2F; CUDA 两种安装方式的示例与验证代码。</p>
+<h2 id="1-检查-GPU-与驱动"><a href="#1-检查-GPU-与驱动" class="headerlink" title="1. 检查 GPU 与驱动"></a>1. 检查 GPU 与驱动</h2><p>在终端（PowerShell &#x2F; CMD &#x2F; WSL）输入：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">nvidia-smi</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>如果命令返回了 NVIDIA 驱动信息（驱动版本、GPU 型号、显存占用等），说明系统检测到了 NVIDIA GPU，可以安装带 CUDA 支持的 PyTorch。</li>
+<li>如果显示“command not found”或找不到设备，请先确认已安装 NVIDIA 驱动（Windows 可从 NVIDIA 官网下载安装），或检查是否使用的是集成显卡（无 NVIDIA）。</li>
+</ul>
+<span id="more"></span>
+
+<h2 id="2-选择安装方式"><a href="#2-选择安装方式" class="headerlink" title="2. 选择安装方式"></a>2. 选择安装方式</h2><p>建议优先使用官方安装器页面选择命令；下面给出常用示例：</p>
+<ul>
+<li>CPU（无 GPU &#x2F; 只需 CPU 支持）：</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">python -m pip install --upgrade pip</span><br><span class="line">pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>pip + CUDA（示例为 CUDA 12.1 的 wheel，实际请根据你机器的 CUDA 驱动版本选择对应的 <code>cuXXX</code>）：</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">python -m pip install --upgrade pip</span><br><span class="line">pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>Conda（示例使用 conda 安装带 NVIDIA CUDA 支持的包）：</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">conda install pytorch torchvision torchaudio pytorch-cuda=12.1 -c pytorch -c nvidia</span><br></pre></td></tr></table></figure>
+
+<p>说明：如果你不确定使用哪个 CUDA 版本，推荐先运行 <code>nvidia-smi</code> 看显示的 CUDA 驱动版本，或直接使用 CPU 版本以避免兼容问题。</p>
+<h2 id="3-验证-PyTorch-安装是否成功"><a href="#3-验证-PyTorch-安装是否成功" class="headerlink" title="3. 验证 PyTorch 安装是否成功"></a>3. 验证 PyTorch 安装是否成功</h2><p>把下面的验证脚本保存为 <code>verify_torch.py</code>，然后用 <code>python verify_torch.py</code> 运行：</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">import</span> torch</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(<span class="string">&#x27;torch version:&#x27;</span>, torch.__version__)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&#x27;cuda available:&#x27;</span>, torch.cuda.is_available())</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> torch.cuda.is_available():</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&#x27;cuda device count:&#x27;</span>, torch.cuda.device_count())</span><br><span class="line">    <span class="keyword">try</span>:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&#x27;device name:&#x27;</span>, torch.cuda.get_device_name(<span class="number">0</span>))</span><br><span class="line">    <span class="keyword">except</span> Exception:</span><br><span class="line">        <span class="keyword">pass</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 简单的张量运算，确认能在 CPU 或 GPU 上执行</span></span><br><span class="line">device = torch.device(<span class="string">&#x27;cuda&#x27;</span> <span class="keyword">if</span> torch.cuda.is_available() <span class="keyword">else</span> <span class="string">&#x27;cpu&#x27;</span>)</span><br><span class="line">x = torch.rand(<span class="number">3</span>, <span class="number">3</span>, device=device)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&#x27;tensor device:&#x27;</span>, x.device)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&#x27;sum:&#x27;</span>, (x + <span class="number">1</span>).<span class="built_in">sum</span>().item())</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<p>预期输出示例：</p>
+<figure class="highlight xml"><table><tr><td class="code"><pre><span class="line">torch version: 2.5.1+cu124</span><br><span class="line">cuda available: True</span><br><span class="line">cuda device count: 1</span><br><span class="line">tensor device: cuda:0</span><br><span class="line">sum: 12.669771194458008</span><br></pre></td></tr></table></figure>
+
+<p>如果 <code>cuda available</code> 为 <code>False</code>，但你有 NVIDIA GPU 并且希望启用 CUDA，请确认：</p>
+<ul>
+<li>已安装与显卡驱动匹配的 CUDA 运行库（通常通过 NVIDIA 驱动或 CUDA Toolkit 安装）</li>
+<li>安装的 PyTorch wheel 与系统的 CUDA 驱动版本兼容（使用官方安装命令生成器获得最佳匹配）</li>
+</ul>
+<h2 id="4-常见问题与排查要点"><a href="#4-常见问题与排查要点" class="headerlink" title="4. 常见问题与排查要点"></a>4. 常见问题与排查要点</h2><ul>
+<li>Windows 上若遇到 <code>DLL load failed</code> 或 <code>cuDNN</code> 相关错误，尝试安装与 PyTorch 要求匹配的 CUDA 运行时，或改用 CPU 版本。 </li>
+<li>若使用 conda，优先在 conda 环境中安装 <code>pytorch</code> 与 <code>pytorch-cuda</code>，避免 pip&#x2F;conda 混用导致依赖冲突。</li>
+</ul>
+<p>– 结束 –</p>
 ]]></content>
   </entry>
 </search>

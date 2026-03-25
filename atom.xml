@@ -6,7 +6,7 @@
   <link href="https://blog.liamlab.me/atom.xml" rel="self"/>
   
   <link href="https://blog.liamlab.me/"/>
-  <updated>2026-01-11T13:17:17.613Z</updated>
+  <updated>2026-03-25T12:38:37.259Z</updated>
   <id>https://blog.liamlab.me/</id>
   
   <author>
@@ -17,11 +17,33 @@
   <generator uri="https://hexo.io/">Hexo</generator>
   
   <entry>
+    <title>pytorch 安装</title>
+    <link href="https://blog.liamlab.me/2026/03/25/start-pytorch/"/>
+    <id>https://blog.liamlab.me/2026/03/25/start-pytorch/</id>
+    <published>2026-03-25T12:24:43.000Z</published>
+    <updated>2026-03-25T12:38:37.259Z</updated>
+    
+    
+    <summary type="html">&lt;p&gt;本文记录从检查 GPU（&lt;code&gt;nvidia-smi&lt;/code&gt;）到在 Windows 上安装 PyTorch 并确认安装成功的完整步骤，包含 CPU &amp;#x2F; CUDA 两种安装方式的示例与验证代码。&lt;/p&gt;
+&lt;h2 id=&quot;1-检查-GPU-与驱动&quot;&gt;&lt;a href=&quot;#1-检查-GPU-与驱动&quot; class=&quot;headerlink&quot; title=&quot;1. 检查 GPU 与驱动&quot;&gt;&lt;/a&gt;1. 检查 GPU 与驱动&lt;/h2&gt;&lt;p&gt;在终端（PowerShell &amp;#x2F; CMD &amp;#x2F; WSL）输入：&lt;/p&gt;
+&lt;figure class=&quot;highlight bash&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;gutter&quot;&gt;&lt;pre&gt;&lt;span class=&quot;line&quot;&gt;1&lt;/span&gt;&lt;br&gt;&lt;/pre&gt;&lt;/td&gt;&lt;td class=&quot;code&quot;&gt;&lt;pre&gt;&lt;span class=&quot;line&quot;&gt;nvidia-smi&lt;/span&gt;&lt;br&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/figure&gt;
+
+&lt;ul&gt;
+&lt;li&gt;如果命令返回了 NVIDIA 驱动信息（驱动版本、GPU 型号、显存占用等），说明系统检测到了 NVIDIA GPU，可以安装带 CUDA 支持的 PyTorch。&lt;/li&gt;
+&lt;li&gt;如果显示“command not found”或找不到设备，请先确认已安装 NVIDIA 驱动（Windows 可从 NVIDIA 官网下载安装），或检查是否使用的是集成显卡（无 NVIDIA）。&lt;/li&gt;
+&lt;/ul&gt;</summary>
+    
+    
+    
+    
+  </entry>
+  
+  <entry>
     <title>hexo 基本操作</title>
     <link href="https://blog.liamlab.me/2026/01/11/hexo%20%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C/"/>
     <id>https://blog.liamlab.me/2026/01/11/hexo%20%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C/</id>
     <published>2026-01-11T12:10:17.000Z</published>
-    <updated>2026-01-11T13:17:17.613Z</updated>
+    <updated>2026-03-25T12:37:37.610Z</updated>
     
     
     <summary type="html">&lt;h2 id=&quot;创建文章&quot;&gt;&lt;a href=&quot;#创建文章&quot; class=&quot;headerlink&quot; title=&quot;创建文章&quot;&gt;&lt;/a&gt;创建文章&lt;/h2&gt;&lt;figure class=&quot;highlight bash&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;gutter&quot;&gt;&lt;pre&gt;&lt;span class=&quot;line&quot;&gt;1&lt;/span&gt;&lt;br&gt;&lt;/pre&gt;&lt;/td&gt;&lt;td class=&quot;code&quot;&gt;&lt;pre&gt;&lt;span class=&quot;line&quot;&gt;hexo new &lt;span class=&quot;string&quot;&gt;&amp;quot;文章标题&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;br&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/figure&gt;
